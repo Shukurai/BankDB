@@ -237,3 +237,57 @@ h2 {
 .stat-card strong {
     font-size: 1.8rem;
 }
+
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 120px;
+        padding: 16px 8px;
+    }
+
+    .content {
+        padding: 16px;
+    }
+
+    /* Прячем таблицу */
+    .clients-table thead {
+        display: none;
+    }
+
+    .clients-table,
+    .clients-table tbody,
+    .clients-table tr,
+    .clients-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .clients-table tr {
+        background: #1a1d27;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        padding: 12px;
+        border-left: none;
+    }
+
+    .clients-table td {
+        padding: 4px 0;
+        border: none;
+        font-size: 0.9rem;
+    }
+
+    .clients-table td:first-child {
+        font-weight: bold;
+        font-size: 1rem;
+        margin-bottom: 4px;
+    }
+
+    .clients-table td:nth-child(2) {
+        color: #888;
+        font-size: 0.8rem;
+    }
+
+    .clients-table td:last-child {
+        margin-top: 8px;
+    }
+}
