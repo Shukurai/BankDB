@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id          Int           @id @default(autoincrement())
+  name        String
+  email       String        @unique
+  phone       String?
+  balance     Float         @default(0)
+  status      ClientStatus  @default(ACTIVE)
+  createdAt   DateTime      @default(now())
+  sentTransactions     Transaction[] @relation("Sender")
+  receivedTransactions Transaction[] @relation("Receiver")
+}
+
+model Transaction {
+  id         Int      @id @default(autoincrement())
+  amount     Float
+  createdAt  DateTime @default(now())
+  senderId   Int
+  receiverId Int
+  sender     Client   @relation("Sender", fields: [senderId], references: [id])
+  receiver   Client   @relation("Receiver", fields: [receiverId], references: [id])
+}
+
+enum ClientStatus {
+  ACTIVE
+  BLOCKED
+  SUSPICIOUS
+}
