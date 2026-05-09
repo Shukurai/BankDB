@@ -2,17 +2,20 @@ import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { getClient, blockClient, unblockClient, markSuspicious } from '../api/bank'
 import StatusBadge from '../components/StatusBadge'
+import { useRecentClients } from '../context/RecentClientsContext'
 
 function ClientPage() {
     const { id } = useParams()
     const navigate = useNavigate()
     const [client, setClient] = useState(null)
     const [loading, setLoading] = useState(true)
+    const { addRecent } = useRecentClients()
 
     useEffect(() => {
         getClient(id).then(data => {
             setClient(data)
             setLoading(false)
+            addRecent({ id: data.id, name: data.name })
         })
     }, [id])
 
