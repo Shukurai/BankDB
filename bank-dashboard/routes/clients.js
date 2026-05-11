@@ -50,4 +50,14 @@ router.post('/:id/suspicious', async (req, res) => {
     res.json(client)
 })
 
+// Пополнить баланс
+router.post('/:id/deposit', async (req, res) => {
+    const { amount } = req.body
+    const client = await prisma.client.update({
+        where: { id: Number(req.params.id) },
+        data: { balance: { increment: amount } }
+    })
+    res.json(client)
+})
+
 module.exports = router

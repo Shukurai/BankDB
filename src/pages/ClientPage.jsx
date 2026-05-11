@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { getClient, blockClient, unblockClient, markSuspicious } from '../api/bank'
+import { getClient, blockClient, unblockClient, markSuspicious, addBalance, useAdmin} from '../api/bank'
 import StatusBadge from '../components/StatusBadge'
 import { useRecentClients } from '../context/RecentClientsContext'
 
@@ -10,6 +10,8 @@ function ClientPage() {
     const [client, setClient] = useState(null)
     const [loading, setLoading] = useState(true)
     const { addRecent } = useRecentClients()
+    const { isAdmin } = useAdmin()
+
 
     useEffect(() => {
         getClient(id).then(data => {
@@ -34,6 +36,16 @@ function ClientPage() {
         setClient(prev => ({ ...prev, status: updated.status }))
     }
 
+    const handleAddBalance = async () => {
+        const updated = await addBalance(client.id, 1000)
+        setClient(prev => ({ ...prev, balance: updated.balance }))
+    }
+
+    const handleMinusBalance = async () => {
+        const updated = await addBalance(client.id, -1000)
+        setClient(prev => ({ ...prev, balance: updated.balance }))
+    }
+
     if (loading) return <p className="loading">Loading...</p>
 
     return (
@@ -48,13 +60,20 @@ function ClientPage() {
                 </div>
                 <StatusBadge status={client.status} />
             </div>
-
             <div className="client-balance">
                 <span>Balance</span>
                 <strong>{client.balance.toLocaleString('en-US')} €</strong>
+                {isAdmin && (
+                    <div className="add-balance-btns">
+                        <button className="btn-add-balance" onClick={handleAddBalance}>+1000</button>
+                        <button className="btn-minus-balance" onClick={handleMinusBalance}>-1000</button>
+                    </div>
+                )}
             </div>
 
-            <div className="client-actions">
+            
+
+            { isAdmin && <div className="client-actions">
                 {client.status !== 'BLOCKED' && (
                     <button className="btn btn-danger" onClick={handleBlock}>Block</button>
                 )}
@@ -64,7 +83,7 @@ function ClientPage() {
                 {client.status !== 'SUSPICIOUS' && (
                     <button className="btn btn-warning" onClick={handleSuspicious}>Mark Suspicious</button>
                 )}
-            </div>
+            </div>}
 
             <h2>Transactions</h2>
             <table className="clients-table">
@@ -73,7 +92,9 @@ function ClientPage() {
                         <th>Type</th>
                         <th>Counterparty</th>
                         <th>Amount</th>
-                        <th>Date</th>
+                        <th>Date
+                            
+                        </th>
                     </tr>
                 </thead>
                 <tbody>

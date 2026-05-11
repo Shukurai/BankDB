@@ -11,6 +11,8 @@ app.use(express.json())
 const statsRouter = require('./routes/stats')
 app.use('/api/stats', statsRouter)
 
+const authRouter = require('./routes/auth')
+app.use('/api/auth', authRouter)
 
 app.use('/api/clients', clientsRouter)
 
