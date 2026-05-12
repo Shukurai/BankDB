@@ -37,13 +37,16 @@ body {
     border-radius: 6px;
 }
 
-.sidebar a.active,
 .sidebar a:hover {
     background: #151720d2;
     border: 1px dashed #4e4e4e;
     color: #fff;
 }
-
+.sidebar a.active{
+    background: #151720d2;
+    border: 1px solid #d4af37;;
+    color: #fff;
+}
 .sidebar h4{
     margin-top: 50px;
     color: #aaa ;
